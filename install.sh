@@ -29,8 +29,8 @@ print_help() {
 Usage: ./install.sh [options]
 
   설치된 CLI를 자동 감지해 humanize-korean 스킬을 전역 설치한다.
-  Claude: ~/.claude/skills/{humanize-korean,humanize,humanize-scan,humanize-redo} + ~/.claude/agents/*.md
-  Codex : ~/.codex/skills/humanize-korean
+  Claude: ~/.claude/skills/{humanize-korean,humanize,humanize-scan,humanize-redo,plan-writing} + ~/.claude/agents/*.md
+  Codex : ~/.codex/skills/{humanize-korean,plan-writing}
   Gemini: gemini extensions link (gemini-extension.json + GEMINI.md + commands/)
 
 Options:
@@ -213,7 +213,7 @@ has_codex_target()  { command -v codex  >/dev/null 2>&1 || [ -d "$CODEX_HOME" ];
 if [ "$DO_CLAUDE" != no ] && { [ "$DO_CLAUDE" = yes ] || has_claude_target; }; then
   echo "== Claude Code =="
   run mkdir -p "$CLAUDE_HOME/skills" "$CLAUDE_HOME/agents"
-  for s in humanize-korean humanize humanize-scan humanize-redo; do
+  for s in humanize-korean humanize humanize-scan humanize-redo plan-writing; do
     install_one "$REPO/skills/$s" "$CLAUDE_HOME/skills/$s"
   done
   # --copy 는 스킬 디렉터리만 떼어 와 조상에 .claude-plugin/ 마커가 없다. 스크립트를
@@ -268,6 +268,7 @@ if [ "$DO_CODEX" != no ] && { [ "$DO_CODEX" = yes ] || has_codex_target; }; then
   echo "== Codex =="
   run mkdir -p "$CODEX_HOME/skills"
   install_codex_bundle
+  install_one "$REPO/skills/plan-writing" "$CODEX_HOME/skills/plan-writing"
 else
   echo "== Codex: 건너뜀 (codex 또는 $CODEX_HOME 미감지) =="
 fi
